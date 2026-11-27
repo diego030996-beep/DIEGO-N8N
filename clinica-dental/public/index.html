@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg">
+<title>Clínica Dental</title>
+<style>
+:root{--c:#0f766e;--c2:#ccfbf1;--bg:#f4f6f8;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0;--card:#fff;--rojo:#dc2626;--verde:#16a34a;--ama:#d97706}
+@media(prefers-color-scheme:dark){:root{--c:#2dd4bf;--c2:#134e4a;--bg:#0f172a;--tx:#e2e8f0;--mut:#94a3b8;--bd:#334155;--card:#1e293b}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+nav{width:200px;background:var(--card);border-right:1px solid var(--bd);padding:12px 8px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+nav h1{font-size:16px;margin:4px 8px 12px;color:var(--c)}
+nav a{padding:10px 12px;border-radius:8px;color:var(--tx);text-decoration:none;cursor:pointer;display:flex;gap:8px}
+nav a.on{background:var(--c2);color:var(--c);font-weight:600}
+nav .pie{margin-top:auto;font-size:12px;color:var(--mut);padding:8px}
+main{flex:1;padding:20px;max-width:1100px;min-width:0}
+h2{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .sp{flex:1}
+h3{margin:18px 0 8px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.btn{background:var(--c);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+@media(prefers-color-scheme:dark){.btn{color:#042f2e}}
+.btn.sec{background:transparent;color:var(--c);border:1px solid var(--c)}.btn.rojo{background:var(--rojo);color:#fff}.btn.sm{padding:4px 10px;font-size:13px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover{background:var(--c2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--bd)}
+.t-programada{background:#e0e7ff;color:#3730a3}.t-confirmada{background:#cffafe;color:#155e75}.t-atendida{background:#dcfce7;color:#166534}.t-cancelada,.t-no\ asistió{background:#fee2e2;color:#991b1b}
+.t-en\ curso{background:#fef3c7;color:#92400e}.t-terminado{background:#dcfce7;color:#166534}
+.deb{color:var(--rojo);font-weight:600}.ok{color:var(--verde)}.mut{color:var(--mut)}
+.tabs{display:flex;gap:4px;overflow:auto;margin-bottom:12px;border-bottom:1px solid var(--bd)}
+.tabs a{padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.tabs a.on{border-color:var(--c);color:var(--c);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row input,.row select{width:auto}
+dialog{border:0;border-radius:14px;padding:18px;width:min(520px,94vw);background:var(--card);color:var(--tx);max-height:92vh}
+dialog::backdrop{background:#0008}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.f2 .full{grid-column:1/-1}
+.cita{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--bd);align-items:center;flex-wrap:wrap}
+.cita .h{font-weight:700;min-width:52px}.cita .i{flex:1;min-width:160px}
+.alerta{background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:8px;margin-bottom:10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;z-index:99;display:none}
+.login{max-width:360px;margin:12vh auto;padding:0 16px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+@media(max-width:760px){
+ .app{flex-direction:column}
+ nav{width:100%;height:auto;position:fixed;bottom:0;top:auto;flex-direction:row;overflow-x:auto;z-index:20;border-right:0;border-top:1px solid var(--bd);padding:4px;gap:0}
+ nav h1,nav .pie{display:none}nav a{flex-direction:column;align-items:center;font-size:11px;padding:6px 10px;gap:0;white-space:nowrap}
+ main{padding:12px 12px 80px}.f2{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+@media print{nav,.btn,.noprint{display:none!important}}
+</style></head><body>
+<div id="root"></div><div id="toast"></div>
+<script src="app.js" type="module"></script>
+</body></html>
